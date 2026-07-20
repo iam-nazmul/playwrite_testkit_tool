@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/guard-test-integrity.sh",
+            "timeout": 15,
+            "statusMessage": "Checking test integrity"
+          }
+        ]
+      }
+    ]
+  }
+}

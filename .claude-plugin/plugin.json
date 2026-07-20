@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "playwright-testkit",
+  "displayName": "Playwright Testkit",
+  "version": "0.1.0",
+  "description": "Browser UI test automation with Playwright. Drive a real browser via MCP to test a site by hand, convert those sessions into specs, and run Ralph loops that fix or grow the suite unattended — with edit-time guardrails that stop an agent from weakening tests to make them pass.",
+  "author": {
+    "name": "iam-nazmul"
+  },
+  "license": "MIT",
+  "keywords": [
+    "playwright",
+    "e2e",
+    "browser-automation",
+    "ui-testing",
+    "ralph-loop",
+    "test-automation",
+    "mcp",
+    "exploratory-testing"
+  ]
+}

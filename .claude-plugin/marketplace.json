@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "playwright-testkit-marketplace",
+  "owner": {
+    "name": "iam-nazmul"
+  },
+  "description": "Playwright browser UI test automation tooling for Claude Code.",
+  "plugins": [
+    {
+      "name": "playwright-testkit",
+      "source": "./",
+      "description": "Browser UI test automation with Playwright, including Ralph-loop autonomous test fixing and coverage generation, with edit-time guardrails that stop an agent from weakening tests to make them pass.",
+      "version": "0.1.0",
+      "category": "testing",
+      "tags": ["playwright", "e2e", "ui-testing", "ralph-loop", "automation"]
+    }
+  ]
+}

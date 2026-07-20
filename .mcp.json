@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "playwright-browser": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest",
+        "--isolated",
+        "--save-session",
+        "--output-dir",
+        "${CLAUDE_PROJECT_DIR}/.playwright-mcp"
+      ]
+    }
+  }
+}
