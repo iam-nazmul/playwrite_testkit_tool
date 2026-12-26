@@ -6,17 +6,50 @@ weakening tests to make them pass.
 
 ## Install
 
-Test it locally without installing:
+### Any agent (Claude Code, Codex, Cursor, Gemini CLI, Copilot, ...)
+
+```bash
+npx skills add iam-nazmul/playwrite_testkit_tool --skill '*'
+```
+
+Run it from your project folder. The [`skills`](https://github.com/vercel-labs/skills)
+CLI installs all 7 skills and prompts for which agents to install them for and
+whether to install for this project or globally. Leave off `--skill '*'` to pick
+individual skills instead.
+
+To skip the prompts:
+
+```bash
+# All skills, for Claude Code and Codex
+npx skills add iam-nazmul/playwrite_testkit_tool --skill '*' -a claude-code -a codex -y
+
+# One skill, globally
+npx skills add iam-nazmul/playwrite_testkit_tool --skill playwright-debug -g -a codex -y
+```
+
+The word `skills` is required: `npx add <url>` runs an unrelated npm package
+called `add`.
+
+This installs the **skills only**. Two things need more than that:
+
+- `playwright-explore` needs the `playwright-browser` MCP server, which you add
+  to your agent yourself. For Codex:
+  `codex mcp add playwright-browser -- npx -y @playwright/mcp@latest --isolated`
+- The test-integrity hook and the flake-triager agent come only with the Claude
+  Code plugin below. `loop.sh` in `playwright-ralph-loop` also runs the `claude`
+  CLI, so without the plugin its edit-time guard is missing.
+
+### Claude Code plugin (skills + agent + hook + MCP server)
+
+```bash
+/plugin marketplace add iam-nazmul/playwrite_testkit_tool
+/plugin install playwright-testkit@playwright-testkit-marketplace
+```
+
+To try a local checkout without installing:
 
 ```bash
 claude --plugin-dir /path/to/playwrite_testkit_tool
-```
-
-Or add the bundled marketplace and install it:
-
-```bash
-/plugin marketplace add /path/to/playwrite_testkit_tool
-/plugin install playwright-testkit@playwright-testkit-marketplace
 ```
 
 Run `/reload-plugins` after editing anything in the plugin.
